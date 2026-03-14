@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Techno PC Builder</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="bg-orbs">
+    <span></span><span></span><span></span>
+  </div>
+
+  <header class="topbar">
+    <h1>Techno PC Builder</h1>
+    <p>Modern 3D PC configurator for storefront-style builds</p>
+    <div class="top-meta">
+      <span>Realtime Price</span>
+      <span>Power Estimation</span>
+      <span>3D Interactive Preview</span>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="card picker">
+      <h2>Step 1: Choose Case, then Parts</h2>
+      <div class="grid">
+        <label>
+          Case (Modern)
+          <select id="caseSelect"></select>
+        </label>
+        <label>
+          CPU
+          <select id="cpuSelect"></select>
+        </label>
+        <label>
+          GPU
+          <select id="gpuSelect"></select>
+        </label>
+        <label>
+          RAM Kit
+          <select id="ramSelect"></select>
+        </label>
+        <label>
+          NVMe Storage
+          <select id="storageSelect"></select>
+        </label>
+      </div>
+      <button id="randomizeBtn" class="btn secondary">Random Build</button>
+    </section>
+
+    <section class="card auto">
+      <h2>Auto Build (3 Brands)</h2>
+      <div class="grid auto-grid">
+        <label>
+          Preferred Brand (Intel / AMD / NVIDIA)
+          <select id="brandSelect">
+            <option value="intel">Intel</option>
+            <option value="amd">AMD</option>
+            <option value="nvidia">NVIDIA</option>
+            <option value="any">Any</option>
+          </select>
+        </label>
+        <label>
+          Budget (PHP)
+          <input id="budgetInput" type="number" min="35000" step="1000" value="70000" />
+        </label>
+        <label>
+          Showcase Style
+          <select id="showcaseSelect">
+            <option value="cinematic-black">Cinematic Black</option>
+            <option value="frost-white">Frost White</option>
+            <option value="rgb-neon">RGB Neon</option>
+          </select>
+        </label>
+      </div>
+      <button id="autoBuildBtn" class="btn">Generate Modern Build</button>
+      <small>Fixed to 5 selectable items only: case, CPU, GPU, RAM, storage.</small>
+    </section>
+
+    <section class="card visual">
+      <h2>3D Build Preview</h2>
+      <div id="pc3d"></div>
+      <p id="buildName">Current Build: Custom</p>
+    </section>
+
+    <section class="card summary">
+      <h2>Build Summary</h2>
+      <ul id="partsList"></ul>
+      <div class="totals">
+        <p>Total Price: <strong id="totalPrice">PHP 0</strong></p>
+        <p>Total Power: <strong id="totalPower">0W</strong></p>
+        <p>Recommended PSU: <strong id="psuRec">650W+</strong></p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>Built for demo purposes | Pure HTML/CSS/JS | No database</p>
+  </footer>
+
+  <script src="three.min.js"></script>
+  <script src="OrbitControls.js"></script>
+  <script src="GLTFLoader.js"></script>
+  <script src="RGBELoader.js"></script>
+  <script src="RoomEnvironment.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
